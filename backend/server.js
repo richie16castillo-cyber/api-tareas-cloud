@@ -15,6 +15,9 @@ app.use(express.urlencoded({extended: false}))
 
 app.use('/api/tareas', require ('./routes/tareasRoutes'))
 app.use('/api/users', require ('./routes/usersRoutes'))
+app.get('/api/status', (req, res) => {
+  res.json({ mensaje: 'API funcionando en AWS v1.0' })
+})
 app.use(errorHandler)
 
 app.listen(port, ()=> {
